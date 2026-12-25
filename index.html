@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Compare a room before and after ZALLI smart window film: temperature, comfort and electricity." />
+    <link rel="icon" type="image/png" href="zalli-logo.png" />
     <title>ZALLI Smart Window Film Simulation</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -110,21 +112,41 @@
       <section class="metrics-band" id="insights" aria-label="Savings metrics">
         <div class="metric">
           <span>Temperature drop</span>
-          <strong id="tempDrop">5.4°C</strong>
+          <strong id="tempDrop">--</strong>
+          <small>With the film</small>
         </div>
         <div class="metric">
           <span>AC energy saved</span>
-          <strong id="kwhSaved">105 kWh</strong>
+          <strong id="kwhSaved">--</strong>
+          <small id="kwhNote"></small>
         </div>
         <div class="metric">
           <span>Monthly cost saved</span>
-          <strong id="costSaved">19.0 SAR</strong>
+          <strong id="costSaved">--</strong>
+          <small id="costNote"></small>
         </div>
         <div class="metric">
           <span>Comfort score</span>
-          <strong id="comfortScore">82%</strong>
+          <strong id="comfortScore">--</strong>
+          <small id="comfortNote"></small>
         </div>
       </section>
+
+      <details class="method">
+        <summary>How these numbers are calculated</summary>
+        <p>
+          These are estimates from a simplified model, not measurements. The model works out how
+          much sun heat passes through the glass, takes away the share the film blocks, and turns
+          the difference into a cooler room and less work for the AC.
+        </p>
+        <ul>
+          <li>Sun on the window: up to 500 W per m², averaged over 9 sunny hours</li>
+          <li>Plain glass lets in 80% of that heat</li>
+          <li>The film blocks 42% in a dorm, 38% at home and 48% in a car</li>
+          <li>The AC removes 2.8 units of heat for each unit of electricity</li>
+        </ul>
+        <p>Film shares and prices are example values for the concept, not test results.</p>
+      </details>
 
       <section class="calculator" id="calculator">
         <div class="section-heading">
@@ -347,6 +369,9 @@
               <span>Add cleaning kit and 1-year care check</span>
             </label>
 
+            <p class="demo-note">
+              This is a demo. Nothing is ordered, sent or saved, so please use made-up details.
+            </p>
             <button class="button primary full" type="submit">Create service plan</button>
 
             <div class="created-confirmation" id="serviceConfirmation" hidden>
@@ -355,8 +380,7 @@
                 <strong id="serviceOrderId">ZL-10428</strong>
               </div>
               <p id="serviceConfirmText">
-                The customer service plan is ready. A ZALLI coordinator can confirm the
-                appointment and send the quote to the customer.
+                This is how a finished plan would look. No order was placed.
               </p>
             </div>
           </form>
@@ -441,10 +465,10 @@
         <div class="phone">
           <div class="phone-status"></div>
           <div class="phone-logo">
-            <img src="assets/zalli-logo.png" alt="" />
+            <img src="zalli-logo.png" alt="" />
             <span>ZALLI</span>
           </div>
-          <div class="phone-gauge">
+          <div class="phone-gauge" id="gauge">
             <span id="gaugeValue">82%</span>
             <small>comfort</small>
           </div>
@@ -513,6 +537,7 @@
       </section>
     </main>
 
+    <script src="model.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
