@@ -1,12 +1,13 @@
-# ZALLI simulator
+# ZALLI window film
 
-An interactive page for ZALLI, a concept for removable smart window film. Choose a dorm, car or home, set the sun, outside temperature and window size, and compare the room before and after the film.
+An interactive page for ZALLI, a concept for removable window film. Pull the film across a sunny window and see how much cooler the room gets.
 
 ## What it does
 
-- Estimates indoor temperature, comfort and electricity saved, live as you move the sliders
-- Recommends whether the film suits a room, with cost and payback time
-- Builds an example service plan with a quote (a demo, nothing is sent)
+- A dorm room, living room or parked car, drawn in code. The light on the floor and the color of the wall follow the calculated temperature
+- Shows the working behind every number
+- Checks whether the film is worth it for your own window
+- Builds an example quote (a demo, nothing is sent)
 
 ## How the estimate works
 
@@ -26,6 +27,8 @@ Open `index.html` in a browser. To run the tests: `node --test`
 index.html      page content
 styles.css      layout and colors
 model.js        the calculations
+scene.js        draws the room and handles dragging the film
 app.js          connects the page to the calculations
+fonts/          Fira Sans, under the Open Font License
 model.test.js   tests for the calculations
 ```

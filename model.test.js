@@ -46,3 +46,10 @@ test("a service quote adds up", () => {
   assert.equal(plan.rolls, 2);
   assert.equal(planService({ type: "measure", windows: 4, area: 2, speed: "standard", delivery: "none", size: "small" }).quote, 50);
 });
+
+test("half the window covered gives part of the drop", () => {
+  const half = simulate({ ...dorm, covered: 0.5 });
+  const full = simulate(dorm);
+  assert.ok(half.drop > 0 && half.drop < full.drop);
+  assert.equal(simulate({ ...dorm, covered: 0 }).drop, 0);
+});

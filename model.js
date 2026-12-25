@@ -66,17 +66,21 @@
     return Math.round(100 * Math.exp(-((above / 14) ** 2)));
   };
 
-  function simulate({ room, sun, outside, windowArea, hours }) {
+  // covered is how much of the window has film on it, from 0 to 1.
+  function simulate({ room, sun, outside, windowArea, hours, covered = 1 }) {
     const profile = ROOMS[room];
     const heat = sunHeat(windowArea, sun / 100);
+    const blocked = heat * profile.filmEffect * covered;
     const noSun = profile.baseTemp + Math.max(outside - profile.baseTemp, 0) * profile.outsideShare;
 
     const before = noSun + warming(heat, profile.heatLoss);
-    const after = noSun + warming(heat * (1 - profile.filmEffect), profile.heatLoss);
-    const kwh = profile.hasElectricBill ? monthlyKwh(heat * profile.filmEffect, hours) : null;
+    const after = noSun + warming(heat - blocked, profile.heatLoss);
+    const kwh = profile.hasElectricBill ? monthlyKwh(blocked, hours) : null;
 
     return {
       profile,
+      heat,
+      blocked,
       before,
       after,
       drop: before - after,
@@ -136,14 +140,16 @@
     const totalArea = windows * area;
     const rolls = service.film ? Math.ceil(totalArea / PACKAGES[size].covers) : 0;
 
-    const quote =
-      (service.film ? totalArea * FILM_PRICE["0.78"] : 0) +
-      (service.install ? totalArea * INSTALL_PER_M2 : 0) +
-      totalArea * (service.extraPerM2 || 0) +
-      (service.visitFee || 0) +
-      SPEEDS[speed].fee +
-      DELIVERY_FEES[delivery] +
-      (careKit ? CARE_KIT : 0);
+    const lines = [
+      ["Film", service.film ? totalArea * FILM_PRICE["0.78"] : 0],
+      ["Installation", service.install ? totalArea * INSTALL_PER_M2 : 0],
+      [type === "replace" ? "Removing old film" : "Window protection", totalArea * (service.extraPerM2 || 0)],
+      ["Measuring visit", service.visitFee || 0],
+      ["Faster visit", SPEEDS[speed].fee],
+      ["Delivery", DELIVERY_FEES[delivery]],
+      ["Cleaning kit and care check", careKit ? CARE_KIT : 0],
+    ].filter(([, amount]) => amount > 0);
+    const quote = lines.reduce((sum, [, amount]) => sum + amount, 0);
 
     let minutes = 0;
     if (type === "measure") minutes = 20 + windows * 5;
@@ -153,6 +159,7 @@
       service,
       totalArea,
       rolls,
+      lines,
       quote,
       minutes,
       deliveryFee: DELIVERY_FEES[delivery],
