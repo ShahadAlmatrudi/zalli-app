@@ -29,6 +29,7 @@ styles.css      layout and colors
 model.js        the calculations
 scene.js        draws the room and handles dragging the film
 app.js          connects the page to the calculations
+zalli-mark.svg  the logo redrawn for small sizes
 fonts/          Fira Sans, under the Open Font License
 model.test.js   tests for the calculations
 ```

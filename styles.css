@@ -27,8 +27,8 @@ output, dd, .thermostat strong { font-variant-numeric: tabular-nums; }
 .top a { color: inherit; text-decoration: none; }
 .top nav { display: flex; gap: 1.75rem; }
 .top nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; font-size: 1.25rem; }
-.brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+.brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 500; font-size: 1.5rem; line-height: 1; }
+.brand img { width: 46px; height: 46px; }
 
 .scene { width: min(1180px, 100% - 3rem); margin-inline: auto; display: grid; grid-template-columns: 5fr 8fr; }
 .intro { padding-top: clamp(1.5rem, 4vw, 3.25rem); position: relative; z-index: 1; pointer-events: none; }
