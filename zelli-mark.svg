@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>.bar { fill: #26302c } @media (prefers-color-scheme: dark) { .bar { fill: #e9e8e3 } }</style>
+  <path class="bar" d="M8 8h84v24H8zM8 68h84v24H8z"/>
+  <path fill="#8b9d94" d="M62 32h30L38 68H8z"/>
+</svg>

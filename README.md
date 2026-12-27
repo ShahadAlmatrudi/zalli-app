@@ -1,13 +1,13 @@
-# ZALLI window film
+# ZELLI window film
 
-An interactive page for ZALLI, a concept for removable window film. Pull the film across a sunny window and see how much cooler the room gets.
+A one-page site for ZELLI, a concept for removable window film. A window looks out on Riyadh, the film slides across part of it, and the room gets cooler.
 
 ## What it does
 
-- A dorm room, living room or parked car, drawn in code. The light on the floor and the color of the wall follow the calculated temperature
-- Shows the working behind every number
-- Checks whether the film is worth it for your own window
-- Builds an example quote (a demo, nothing is sent)
+- The film slides on once by itself. After that you can drag it, or move it with the arrow keys
+- Estimates what the film would change for your own window
+- Shows how much of the sun's heat the film stops
+- Gives an example price (a demo, nothing is sent)
 
 ## How the estimate works
 
@@ -27,9 +27,11 @@ Open `index.html` in a browser. To run the tests: `node --test`
 index.html      page content
 styles.css      layout and colors
 model.js        the calculations
-scene.js        draws the room and handles dragging the film
+scene.js        moves the film on the big window
 app.js          connects the page to the calculations
-zalli-mark.svg  the logo redrawn for small sizes
+riyadh.jpg      the view, cropped from a photo by Oualid Lakhrouti (Unsplash License)
+                unsplash.com/photos/modern-skyscraper-against-a-clear-blue-sky-ZiN8NGVd2pE
+zelli-mark.svg  the logo
 fonts/          Fira Sans, under the Open Font License
 model.test.js   tests for the calculations
 ```

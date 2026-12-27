@@ -3,174 +3,129 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pull ZALLI window film across a sunny window and see how much cooler the room gets." />
-    <link rel="icon" type="image/svg+xml" href="zalli-mark.svg" />
-    <title>ZALLI window film</title>
+    <meta name="description" content="ZELLI is a concept for removable window film. See an estimate of what it would change in your room." />
+    <meta name="theme-color" content="#1f2321" />
+    <link rel="icon" type="image/svg+xml" href="zelli-mark.svg" />
+    <link rel="preload" as="image" href="riyadh.jpg" />
+    <title>ZELLI window film</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main>
-      <section class="room" id="room">
-        <header class="top">
-          <a class="brand" href="#room"><img src="zalli-mark.svg" alt="" />ZALLI</a>
-          <nav aria-label="Main">
-            <a href="#yours">Your window</a>
-            <a href="#order">Get a quote</a>
-          </nav>
-        </header>
+    <svg width="0" height="0" aria-hidden="true" class="defs">
+      <symbol id="zelli" viewBox="0 0 348 100">
+        <path d="M0 0h78v20L28 80h50v20H0V80l50-60H0zM92 0h64v20h-42v20h36v19h-36v21h42v20H92zM170 0h22v80h42v20h-64zM248 0h22v80h42v20h-64zM326 0h22v100h-22z" />
+      </symbol>
+    </svg>
 
-        <div class="scene">
-          <div class="intro">
-            <h1>Pull the film across the window.</h1>
-            <p>ZALLI is a removable film that keeps part of the sun's heat out of the room.</p>
-            <div class="thermostat">
-              <p>Inside now</p>
-              <strong id="insideTemp"></strong>
-              <p id="insideNote"></p>
+    <main>
+      <section class="hero">
+        <a class="brand" href="#" aria-label="ZELLI">
+          <svg class="mark" viewBox="8 8 84 84" aria-hidden="true"><path d="M8 8h84v24H8zM8 68h84v24H8z" /><path class="fold" d="M62 32h30L38 68H8z" /></svg>
+          <svg class="name" viewBox="0 0 348 100" aria-hidden="true"><use href="#zelli" /></svg>
+        </a>
+
+        <div class="pitch">
+          <h1>A thin film for the window the sun hits hardest. Remove it whenever you like.</h1>
+          <a class="button" href="#window">Try your window</a>
+        </div>
+
+        <div class="reading">
+          <strong id="insideTemp"></strong>
+          <p id="insideNote"></p>
+        </div>
+
+        <div class="frame">
+          <div class="view" id="view">
+            <!-- The same photo twice: bare glass, then the part behind the film. In each, the tower is
+                 laid over the name so the name stands behind it. -->
+            <div class="bare">
+              <img src="riyadh.jpg" alt="Kingdom Centre and the Riyadh skyline through a window" width="2000" height="1482" />
+              <svg class="word" viewBox="0 0 3200 2372" aria-hidden="true"><use href="#zelli" x="347" y="85" width="2506" height="720" /></svg>
+              <img class="tower" src="riyadh.jpg" alt="" width="2000" height="1482" />
+              <div class="glare"></div>
+            </div>
+            <div class="filmed" aria-hidden="true">
+              <img src="riyadh.jpg" alt="" width="2000" height="1482" />
+              <svg class="word" viewBox="0 0 3200 2372"><use href="#zelli" x="347" y="85" width="2506" height="720" /></svg>
+              <img class="tower" src="riyadh.jpg" alt="" width="2000" height="1482" />
+            </div>
+            <div class="bar"></div>
+            <div class="edge" id="edge" role="slider" tabindex="0" aria-label="Film on the window" aria-valuemin="0" aria-valuemax="100">
+              <span class="grip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg></span>
             </div>
           </div>
-          <svg id="view" viewBox="0 0 760 560" aria-hidden="true"></svg>
         </div>
       </section>
 
-      <section class="controls" aria-label="Change the room">
-        <div class="rooms" role="group" aria-label="Room">
-          <button type="button" data-room="dorm">Dorm room</button>
-          <button type="button" data-room="home">Living room</button>
-          <button type="button" data-room="car">Parked car</button>
-          <button type="button" class="reset" id="resetBtn">Start over</button>
-        </div>
-        <div class="sliders">
-          <label>Film on the window <output id="coveredOutput"></output><input id="coveredInput" type="range" min="0" max="100" /></label>
-          <label>Sunlight <output id="sunOutput"></output><input id="sunInput" type="range" min="40" max="100" /></label>
-          <label>Outside <output id="outsideOutput"></output><input id="outsideInput" type="range" min="28" max="50" /></label>
-          <label>Window size <output id="windowOutput"></output><input id="windowInput" type="range" min="1" max="14" /></label>
-          <label>AC each day <output id="hoursOutput"></output><input id="hoursInput" type="range" min="2" max="18" /></label>
-        </div>
-      </section>
-
-      <section class="result wrap">
-        <p class="answer" id="answer"></p>
-        <div class="working">
-          <h2>The working</h2>
-          <dl id="working"></dl>
-          <p>
-            A simplified estimate, not a measurement. The share the film blocks is an example value,
-            not a test result.
-          </p>
-        </div>
-      </section>
-
-      <section class="yours" id="yours">
-        <div class="wrap yours-grid">
-          <form class="sentence" id="caseForm">
-            <h2>Now try your own window</h2>
-            <p>
-              My <input id="placeName" class="wide" type="text" maxlength="40" value="bedroom" aria-label="Room name" />
-              has a window
-              <input id="calcWidth" type="number" min="0.5" max="8" step="0.1" value="2.4" aria-label="Window width in meters" /> m wide and
-              <input id="calcHeight" type="number" min="0.5" max="4" step="0.1" value="1.8" aria-label="Window height in meters" /> m high.
-              It gets to
-              <input id="currentTemp" type="number" min="22" max="50" step="0.5" value="34" aria-label="Current indoor temperature" /> °C inside and I want
-              <input id="targetTemp" type="number" min="18" max="30" step="0.5" value="25" aria-label="Target temperature" /> °C.
-              The AC runs
-              <input id="calcHours" type="number" min="1" max="24" step="1" value="10" aria-label="AC hours per day" /> hours a day, and I pay
-              <input id="priceKwh" type="number" min="0.05" max="1" step="0.01" value="0.18" aria-label="Electricity price in SAR per kWh" /> SAR per kWh.
-              I would pick the
-              <select id="coverageLevel" aria-label="Film">
-                <option value="0.65">standard film</option>
-                <option value="0.78" selected>smart film</option>
-                <option value="0.88">premium film</option>
-              </select>.
-            </p>
-          </form>
-
-          <div class="verdict" aria-live="polite">
-            <svg id="plan" viewBox="0 0 420 250" aria-hidden="true"></svg>
-            <h3 id="fit"></h3>
-            <p id="fitReason"></p>
-            <dl id="fitLines"></dl>
+      <form class="yours" id="window">
+        <h2>Now your own window</h2>
+        <div class="measured">
+          <label class="wide"><input id="calcWidth" type="number" inputmode="decimal" min="0.5" max="8" step="0.1" value="2.4" /> m wide</label>
+          <label class="high"><input id="calcHeight" type="number" inputmode="decimal" min="0.5" max="4" step="0.1" value="1.8" /> m high</label>
+          <div class="pane" id="pane">
+            <img src="riyadh.jpg" alt="" width="2000" height="1482" loading="lazy" />
+            <div class="pane-film"><img src="riyadh.jpg" alt="" width="2000" height="1482" loading="lazy" /></div>
+            <label class="now"><span class="figure"><input id="currentTemp" type="number" inputmode="decimal" min="22" max="50" step="0.5" value="34" />°</span> on a hot day now</label>
+            <div class="then">
+              <span class="figure" id="newTemp"></span>
+              <label>with
+                <select id="coverageLevel" aria-label="Film">
+                  <option value="0.65">standard film</option>
+                  <option value="0.78" selected>smart film</option>
+                  <option value="0.88">premium film</option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
+
+        <div class="outcome">
+          <p class="answer" id="answer" aria-live="polite"></p>
+          <p class="quiet">An estimate, not a measurement. Film performance is an example value, not a test result.</p>
+          <details>
+            <summary>Change the AC hours and electricity price</summary>
+            <div class="more">
+              <label>AC each day <span><input id="calcHours" type="number" inputmode="numeric" min="1" max="24" step="1" value="10" /> hours</span></label>
+              <label>Electricity <span><input id="priceKwh" type="number" inputmode="decimal" min="0.05" max="1" step="0.01" value="0.18" /> SAR per kWh</span></label>
+              <label>AC set to <span><input id="targetTemp" type="number" inputmode="decimal" min="18" max="30" step="0.5" value="25" /> °C</span></label>
+            </div>
+          </details>
+        </div>
+      </form>
+
+      <section class="heat" aria-labelledby="heatTitle">
+        <h2 id="heatTitle"></h2>
+        <ol id="heat">
+          <li><strong id="heatSun"></strong> of sun lands on the window</li>
+          <li><strong id="heatGlass"></strong> gets through plain glass</li>
+          <li class="cool"><strong id="heatRoom"></strong> gets past the film into the room</li>
+        </ol>
       </section>
 
-      <section class="order wrap" id="order">
-        <form id="serviceForm">
-          <h2>Get a quote</h2>
-          <p class="note">This is a demo. Nothing is ordered, sent or saved, so use made-up details.</p>
-
-          <fieldset>
-            <legend>The windows</legend>
-            <label>Service
-              <select id="serviceType" required>
-                <option value="">Choose</option>
-                <option value="measure">Measuring visit</option>
-                <option value="delivery">Delivery only</option>
-                <option value="deliveryInstall">Delivery and installation</option>
-                <option value="install">Installation</option>
-                <option value="replace">Replace old film</option>
-                <option value="protect">Film and window protection</option>
-              </select>
-            </label>
-            <label>How many windows
-              <input id="serviceWindows" type="number" min="1" max="30" step="1" required />
-            </label>
-            <label>Size of each, m²
-              <input id="serviceArea" type="number" min="0.5" max="8" step="0.1" required />
-            </label>
-            <label>Roll
-              <select id="packageSize" required>
-                <option value="small">Small, covers 5 m²</option>
-                <option value="medium">Medium, covers 15 m²</option>
-                <option value="large">Large, covers 40 m²</option>
-              </select>
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend>When and how</legend>
-            <label>Visit
-              <select id="serviceSpeed" required>
-                <option value="standard">Within 3 days</option>
-                <option value="fast">Tomorrow, 60 SAR</option>
-                <option value="urgent">Today, 120 SAR</option>
-              </select>
-            </label>
-            <label>Delivery
-              <select id="deliveryOption" required>
-                <option value="none">Not needed</option>
-                <option value="pickup">I will pick it up</option>
-                <option value="standard">Standard, 25 SAR</option>
-                <option value="express">Express, 45 SAR</option>
-              </select>
-            </label>
-            <label class="check"><input id="serviceWarranty" type="checkbox" /> Add a cleaning kit and a one-year check, 40 SAR</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Who it is for</legend>
-            <label>Name <input id="serviceName" type="text" maxlength="60" required /></label>
-            <label>Mobile <input id="servicePhone" type="tel" placeholder="05xxxxxxxx" required /></label>
-            <label>City
-              <select id="serviceCity" required><option value="">Choose</option></select>
-            </label>
-            <label>Neighborhood <input id="serviceAddress" type="text" maxlength="60" required /></label>
-          </fieldset>
-
-          <button class="submit" type="submit">Make the quote</button>
-        </form>
-
-        <aside class="slip" aria-live="polite">
-          <h3 id="slipTitle">Your quote</h3>
-          <p id="slipText">Fill in the form and the price appears here, line by line.</p>
-          <dl id="slipLines"></dl>
-          <p id="slipFoot"></p>
-        </aside>
-      </section>
+      <form class="price" id="price" aria-label="Example price">
+        <div>
+          <p class="order">
+            <label><input id="windows" type="number" inputmode="numeric" min="1" max="30" step="1" value="1" aria-label="Number of windows" /> <span id="windowsWord"></span></label>
+            <select id="service" aria-label="Service">
+              <option value="deliveryInstall">delivered and fitted</option>
+              <option value="delivery">delivered, I fit it</option>
+              <option value="measure">measured first</option>
+            </select>
+            <select id="speed" aria-label="When">
+              <option value="standard">within 3 days</option>
+              <option value="fast">tomorrow</option>
+              <option value="urgent">today</option>
+            </select>
+          </p>
+          <p class="quiet" id="priceLines"></p>
+        </div>
+        <p class="total"><strong id="total"></strong> SAR</p>
+      </form>
     </main>
 
-    <footer class="wrap">
-      <p>ZALLI is a concept for removable window film. Prices and film performance here are examples.</p>
+    <footer>
+      <p>ZELLI is a concept. Film performance and prices are examples, and nothing here can be ordered.</p>
+      <p>Photo by <a href="https://unsplash.com/photos/modern-skyscraper-against-a-clear-blue-sky-ZiN8NGVd2pE">Oualid Lakhrouti</a></p>
     </footer>
 
     <script src="model.js"></script>

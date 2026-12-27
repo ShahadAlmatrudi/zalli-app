@@ -1,4 +1,4 @@
-// ZALLI estimates. A simplified model, not a measurement.
+// ZELLI estimates. A simplified model, not a measurement.
 //
 // 1. Sun heat entering = window area x sunlight x share the glass lets in
 // 2. The film blocks part of that heat
@@ -170,5 +170,5 @@
 
   const api = { ASSUMPTIONS, ROOMS, SERVICES, simulate, recommend, planService };
   if (typeof module !== "undefined") module.exports = api;
-  else root.Zalli = api;
+  else root.Zelli = api;
 })(typeof window === "undefined" ? globalThis : window);
