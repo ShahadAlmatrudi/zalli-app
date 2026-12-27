@@ -4,7 +4,7 @@ A one-page site for ZELLI, a concept for removable window film. A window looks o
 
 ## What it does
 
-- The film slides on once by itself. After that you can drag it, or move it with the arrow keys
+- The film slides on once by itself, then covers the rest as you scroll. Drag it, or use the arrow keys, and it stays where you leave it
 - Estimates what the film would change for your own window
 - Shows how much of the sun's heat the film stops
 - Gives an example price (a demo, nothing is sent)

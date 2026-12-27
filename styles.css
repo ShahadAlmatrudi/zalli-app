@@ -10,6 +10,7 @@
   --hot: #756051;
   --cool: #4f645d;
   --side: clamp(18px, 3.5vw, 48px);
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 * { box-sizing: border-box; }
@@ -49,10 +50,12 @@ input, select { font: inherit; color: inherit; }
 
 .frame { grid-area: frame; align-self: center; width: min(calc((100svh - 112px) * 1.349), 100vw - 2 * var(--side) - 288px); padding: 12px; background: var(--frame); box-shadow: 0 0 0 1px var(--line); position: relative; }
 .frame::after { content: ""; position: absolute; inset: 100% -12px auto; height: 14px; background: #38403c; box-shadow: 0 0 0 1px var(--line); }
-.view { --edge: 48%; position: relative; aspect-ratio: 2000 / 1482; overflow: hidden; box-shadow: 0 0 0 1px var(--line); user-select: none; -webkit-user-select: none; }
+.view { --edge: 48%; --look-x: 0; --look-y: 0; position: relative; aspect-ratio: 2000 / 1482; overflow: hidden; box-shadow: 0 0 0 1px var(--line); user-select: none; -webkit-user-select: none; }
 .bare, .filmed, .view img, .word, .glare { position: absolute; inset: 0; width: 100%; height: 100%; }
-.view img { pointer-events: none; }
-.word { fill: #faf8f2; }
+/* The photo is a little larger than the window, so shifting it never shows its edge. The tower is
+   cut from the same photo and shifts with it. The name is further away and shifts a little more. */
+.view img { pointer-events: none; transform: translate(calc(var(--look-x) * -0.5%), calc(var(--look-y) * -0.3%)) scale(1.02); }
+.word { fill: #faf8f2; transform: translate(calc(var(--look-x) * -1%), calc(var(--look-y) * -0.5%)); }
 .tower { clip-path: polygon(39.1% 32.4%, 61.7% 32.35%, 62% 52%, 39.1% 52%); }
 .bare img { filter: saturate(0.55) sepia(0.36) brightness(0.86) contrast(0.98); }
 .glare { background: radial-gradient(95% 46% at 4% 78%, rgb(255 220 186 / 0.8), rgb(255 212 176 / 0)); }
@@ -60,9 +63,12 @@ input, select { font: inherit; color: inherit; }
 .filmed img { filter: saturate(0.3) brightness(0.82) contrast(0.92); }
 .bar { position: absolute; top: 0; bottom: 0; left: 29.3%; width: 1.4%; background: var(--frame); box-shadow: 0 0 0 1px var(--line); }
 
-.edge { position: absolute; top: 0; bottom: 0; left: var(--edge); width: 48px; margin-left: -24px; cursor: ew-resize; touch-action: none; outline: none; }
-.edge::before { content: ""; position: absolute; top: 0; bottom: 0; left: 23px; width: 2px; background: rgb(255 255 255 / 0.85); }
-.grip { position: absolute; left: 3px; top: 68%; width: 42px; height: 42px; display: grid; place-items: center; background: var(--text); color: var(--room); border-radius: 50%; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
+.line { position: absolute; top: 0; bottom: 0; left: var(--edge); width: 2px; margin-left: -1px; background: rgb(255 255 255 / 0.85); }
+/* The line follows the film all the way. The handle stops just short, so it is always whole. */
+.edge { position: absolute; top: 0; bottom: 0; left: clamp(28px, var(--edge), 100% - 28px); width: 48px; margin-left: -24px; cursor: ew-resize; touch-action: pan-y; outline: none; }
+.grip { position: absolute; left: 3px; top: 68%; width: 42px; height: 42px; display: grid; place-items: center; background: var(--text); color: var(--room); border-radius: 50%; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); transition: transform 0.25s var(--ease); }
+.edge:hover .grip { transform: scale(1.06); }
+.edge.isHeld .grip { transform: scale(0.92); }
 .grip svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 .edge:focus-visible .grip { outline: 3px solid #fff; outline-offset: 3px; }
 
