@@ -26,6 +26,7 @@ input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 .defs { position: absolute; }
 .quiet { color: var(--quiet); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The window */
 .hero {
@@ -39,10 +40,12 @@ input, select { font: inherit; color: inherit; }
 .name { width: 63px; height: 18px; }
 
 .pitch { grid-area: pitch; align-self: center; padding-block: 24px; }
-.pitch h1 { font-size: clamp(1.25rem, 2vw, 1.6875rem); line-height: 1.3; }
-.button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 22px; background: var(--text); color: var(--room); border-radius: 4px; font-weight: 500; text-decoration: none; }
+.pitch h1 { font-size: clamp(1.75rem, 3vw, 2.625rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; }
+.pitch h1 span { display: block; white-space: nowrap; }
+.pitch p { margin-top: 14px; color: var(--quiet); text-wrap: balance; }
+.button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 22px; background: var(--text); color: var(--room); border-radius: 4px; font-weight: 500; text-decoration: none; transition: background-color 0.2s, transform 0.25s var(--ease); }
 .button:hover { background: #fff; }
-.button:active { background: var(--quiet); }
+.button:active { transform: scale(0.96); }
 
 .reading { grid-area: reading; }
 .reading strong { display: block; font-size: clamp(3.5rem, 8.2vw, 7rem); line-height: 0.95; letter-spacing: -0.04em; }
@@ -106,23 +109,28 @@ select option { background: var(--room); color: var(--text); }
 .then select { font-weight: 500; }
 
 .outcome { max-width: 920px; margin: 36px 0 0 136px; }
-.answer { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.4; text-wrap: pretty; min-height: 4.2em; }
-.outcome .quiet { margin-top: 16px; }
+.answer { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.4; text-wrap: balance; }
+.outcome .quiet { margin-bottom: 12px; }
 details { margin-top: 8px; }
 summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 0.3em; }
+summary { transition: opacity 0.2s, transform 0.25s var(--ease); }
+summary:active { opacity: 0.7; transform: scale(0.98); transform-origin: left; }
 summary::-webkit-details-marker { display: none; }
-.more { display: flex; flex-wrap: wrap; gap: 12px 48px; padding-top: 8px; }
+.more { display: flex; flex-wrap: wrap; gap: 12px 48px; }
 .more label { color: var(--quiet); }
 .more span { display: block; color: var(--text); }
 .more input { width: 3.2em; font-weight: 500; font-size: 1.25rem; }
 
 /* Where the heat goes. Bar sizes come from the same numbers. */
-.heat { padding-top: clamp(96px, 12vw, 160px); }
+.heat { isolation: isolate; padding-top: clamp(96px, 12vw, 160px); }
 .heat h2 { padding-inline: var(--side); max-width: 44rem; }
-.heat ol { --glass: 0.8; --room: 0.46; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; margin-top: 40px; }
-.heat li { height: 360px; padding: 0 24px 28px var(--side); display: flex; flex-direction: column; justify-content: flex-end; background: var(--hot); line-height: 1.35; }
-.heat li:nth-child(2) { height: calc(360px * var(--glass)); }
-.heat li:nth-child(3) { height: calc(360px * var(--room)); background: var(--cool); }
+.heat ol { --glass: 0.8; --room: 0.46; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+.heat li { --share: 1; position: relative; height: 360px; padding: 0 24px 28px var(--side); display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.35; }
+.heat li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hot); transform: scaleY(var(--share)); transform-origin: bottom; transition: transform 0.9s var(--ease); }
+.heat li:not(:last-child)::before { right: -1px; }
+.heat li:nth-child(2) { --share: var(--glass); }
+.heat li:nth-child(3) { --share: var(--room); }
+.heat li:nth-child(3)::before { background: var(--cool); }
 .heat strong { font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.2; letter-spacing: -0.02em; }
 
 /* The price */
@@ -130,11 +138,24 @@ summary::-webkit-details-marker { display: none; }
 .order { font-size: clamp(1.375rem, 2.4vw, 2rem); line-height: 1.25; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .order input { width: 1.8em; text-align: center; font-weight: 500; }
 .order select { font-weight: 500; }
-.price .quiet { margin-top: 16px; }
+.price #priceNote { margin-top: 16px; }
 .total { white-space: nowrap; font-size: 1.75rem; }
 .total strong { font-size: clamp(4rem, 8.2vw, 7rem); line-height: 0.95; letter-spacing: -0.04em; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 48px; padding: 24px var(--side) 40px; color: var(--quiet); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 48px; padding: 24px var(--side) 40px; color: var(--quiet); }
+footer details { flex: 1 0 100%; margin: 0 0 12px; }
+.how { max-width: 40rem; display: grid; gap: 10px; }
+
+/* Movement. The "moves" class is only there when motion.js runs and motion is allowed. */
+.moves .rise { transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+.moves .rise:not(.isSeen) { opacity: 0; transform: translateY(36px); }
+.moves .pane-film { transition: clip-path 1.2s var(--ease) 0.25s; }
+.moves .rise:not(.isSeen) .pane-film { clip-path: inset(0 0 0 100%); }
+.moves .grow:not(.isSeen) li::before { transform: scaleY(0); }
+.moves .grow li:nth-child(2)::before { transition-delay: 0.12s; }
+.moves .grow li:nth-child(3)::before { transition-delay: 0.24s; }
+.moves details[open] > :not(summary) { animation: arrive 0.5s var(--ease); }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
 
 /* Phones, and tablets held upright: the window first, everything else under it */
 @media (max-width: 699px), (max-width: 1000px) and (orientation: portrait) {
@@ -145,7 +166,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .reading strong { font-size: clamp(3.75rem, 11vw, 6rem); }
   .reading p { margin: 0; font-size: 0.9375rem; line-height: 1.4; }
   .pitch { padding: 28px 0 0; }
-  .pitch h1 { font-size: clamp(1.375rem, 3.6vw, 1.875rem); }
+  .pitch h1 { font-size: clamp(2rem, 5.6vw, 3rem); }
 }
 @media (max-width: 699px) {
   .button { display: flex; justify-content: center; }
@@ -157,18 +178,24 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .now { font-size: 0.9375rem; line-height: 1.3; }
   .outcome { margin: 24px 0 0; }
   .heat ol { grid-template-columns: 1fr; margin-top: 28px; }
-  .heat li, .heat li:nth-child(n) { height: auto; padding-block: 18px; }
-  .heat li:nth-child(2) { width: calc(100% * var(--glass)); }
-  .heat li:nth-child(3) { width: calc(100% * var(--room)); min-width: 46%; }
+  .heat li { height: auto; padding-block: 18px; }
+  .heat li:nth-child(n)::before { right: 0; transform: scaleX(var(--share)); transform-origin: left; }
+  .moves .grow:not(.isSeen) li::before { transform: scaleX(0); }
+  .moves .rise { transition-duration: 0.55s; }
+  .moves .rise:not(.isSeen) { transform: translateY(16px); }
   .price { flex-direction: column; align-items: flex-start; }
 }
 @media (max-height: 520px) and (min-width: 700px) {
   .hero { padding-block: 20px 32px; }
   .frame { width: min(calc((100svh - 78px) * 1.349), 100vw - 2 * var(--side) - 262px); padding: 8px; }
   .pitch { padding-block: 12px; }
-  .pitch h1 { font-size: 1.125rem; }
+  .pitch h1 { font-size: 1.75rem; }
+  .pitch p { margin-top: 8px; }
   .button { margin-top: 14px; min-height: 44px; }
   .reading strong { font-size: 3.5rem; }
   .reading p { margin-top: 6px; font-size: 0.875rem; line-height: 1.35; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -6,13 +6,22 @@ const value = (id) => Number($(id).value);
 const degrees = (n) => `${n.toFixed(1)}°`;
 const whole = (n) => Math.round(n).toLocaleString("en-US");
 
-/* The big window: a dorm room on a 43° day */
+const watts = (n) => `${whole(n)} W`;
+
+/* The big window: a dorm room on a hot day */
 const EXAMPLE = { room: "dorm", sun: 85, outside: 43, windowArea: 6, hours: 9 };
+const example = simulate(EXAMPLE);
+set(
+  "exampleNote",
+  `The window at the top is a dorm room with ${EXAMPLE.windowArea} m² of glass on a ${EXAMPLE.outside}° day. It reaches ${degrees(example.before)} with no film and ${degrees(example.after)} with the whole window covered.`
+);
 
 Film.start(52, (covered) => {
-  const { before, after } = simulate({ ...EXAMPLE, covered: covered / 100 });
-  set("insideTemp", degrees(after));
-  set("insideNote", `inside, with film on ${Math.round(covered)}% of the window. ${degrees(before)} with none. Estimated for a dorm room on a ${EXAMPLE.outside}° day.`);
+  const { after, drop } = simulate({ ...EXAMPLE, covered: covered / 100 });
+  const cooler = degrees(drop);
+  const note = cooler === "0.0°" ? "Without film. Estimated." : `${cooler} cooler. Estimated.`;
+  if ($("insideTemp").textContent !== degrees(after)) set("insideTemp", degrees(after));
+  if ($("insideNote").textContent !== note) set("insideNote", note);
   $("edge").setAttribute("aria-valuetext", `${Math.round(covered)}% covered, ${degrees(after)} inside`);
 });
 
@@ -35,16 +44,16 @@ function findWrong(ids) {
   return wrong;
 }
 
-function outcome({ drop, filmCost, saving, paybackMonths, fit }) {
-  if (drop === 0) return `The AC already keeps this room at ${value("targetTemp")}°, so the film has nothing to do.`;
-  const verdict = fit === "Weak fit" ? " That is hard to justify. A bigger, sunnier window gains more." : "";
-  return `The film costs about ${whole(filmCost)} SAR and takes about ${whole(saving)} SAR a month off the electricity. It pays for itself in about ${paybackMonths} months, not counting fitting or delivery.${verdict}`;
+function outcome({ drop, saving, fit }) {
+  if (drop === 0) return "Already cool enough without film.";
+  return `Saves about ${whole(saving)} SAR a month. ${fit === "Weak fit" ? "Hard to justify." : "Estimated."}`;
 }
 
 function showWindow() {
   const wrong = findWrong(Object.keys(FIELDS));
   if (wrong) {
-    set("newTemp", "–");
+    Motion.clear($("newTemp"), "–");
+    set("costNote", "");
     set("answer", `${FIELDS[wrong]} should be from ${$(wrong).min} to ${$(wrong).max}.`);
     return showPrice();
   }
@@ -58,35 +67,38 @@ function showWindow() {
     price: value("priceKwh"),
     coverage: $("coverageLevel").value,
   });
-  set("newTemp", degrees(result.newTemp));
+  Motion.count($("newTemp"), result.newTemp, degrees);
   set("answer", outcome(result));
+  const payback = result.paybackMonths ? ` and pays for itself in about ${result.paybackMonths} months, before fitting and delivery` : "";
+  set("costNote", `The film costs about ${whole(result.filmCost)} SAR${payback}.`);
   // Very narrow or very wide windows are drawn a little less so, to leave room for the numbers.
   $("pane").style.setProperty("--shape", Math.min(Math.max(value("calcWidth") / value("calcHeight"), 1), 2.2));
 
   const sun = result.area * ASSUMPTIONS.peakSun * ASSUMPTIONS.typicalSun;
   const glass = sun * ASSUMPTIONS.glassLetsIn;
   const room = glass * (1 - coverage * ASSUMPTIONS.blockedAtFullCoverage);
-  set("heatTitle", `The film stops ${whole(glass - room)} of the ${whole(glass)} watts that plain glass lets in.`);
-  set("heatSun", `${whole(sun)} W`);
-  set("heatGlass", `${whole(glass)} W`);
-  set("heatRoom", `${whole(room)} W`);
+  set("heatTitle", `${Math.round((1 - room / glass) * 100)}% less heat gets in.`);
+  Motion.count($("heatSun"), sun, watts);
+  Motion.count($("heatGlass"), glass, watts);
+  Motion.count($("heatRoom"), room, watts);
   $("heat").style.setProperty("--glass", glass / sun);
   $("heat").style.setProperty("--room", room / sun);
   showPrice();
 }
 
 /* An example price for that window. Nothing is sent or stored. */
+function noPrice(reason) {
+  Motion.clear($("total"), "–");
+  set("priceNote", reason);
+  set("priceLines", "");
+}
+
 function showPrice() {
   const windows = value("windows");
   set("windowsWord", windows === 1 ? "window," : "windows,");
-  if (findWrong(["windows"])) {
-    set("total", "–");
-    return set("priceLines", "Choose from 1 to 30 windows.");
-  }
-  if (isWrong("calcWidth") || isWrong("calcHeight")) {
-    set("total", "–");
-    return set("priceLines", "Enter the size of your window above to see a price.");
-  }
+  if (findWrong(["windows"])) return noPrice("Choose from 1 to 30 windows.");
+  if (isWrong("calcWidth") || isWrong("calcHeight")) return noPrice("Enter the size of your window above.");
+
   const type = $("service").value;
   const plan = planService({
     type,
@@ -96,10 +108,11 @@ function showPrice() {
     delivery: type === "measure" ? "none" : "standard",
     size: "medium",
   });
-  const film = plan.service.film ? ` For ${plan.totalArea.toFixed(1)} m² of smart film.` : "";
-  set("total", whole(plan.quote));
   const lines = plan.lines.map(([label, amount], i) => `${i ? label.toLowerCase() : label} ${whole(amount)}`);
-  set("priceLines", `${lines.join(", ")}.${film} Example prices, nothing is ordered.`);
+  const film = plan.service.film ? ` The film is ${plan.totalArea.toFixed(1)} m² of smart film.` : "";
+  Motion.count($("total"), plan.quote, whole);
+  set("priceNote", "Example price. Nothing is ordered.");
+  set("priceLines", `${lines.join(", ")} SAR.${film}`);
 }
 
 $("window").addEventListener("input", showWindow);

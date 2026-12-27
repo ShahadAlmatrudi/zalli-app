@@ -25,13 +25,14 @@
         </a>
 
         <div class="pitch">
-          <h1>A thin film for the window the sun hits hardest. Remove it whenever you like.</h1>
+          <h1><span>Less sun.</span> <span>Cooler room.</span></h1>
+          <p>A window film you can remove anytime.</p>
           <a class="button" href="#window">Try your window</a>
         </div>
 
         <div class="reading">
-          <strong id="insideTemp"></strong>
-          <p id="insideNote"></p>
+          <strong><span class="spoken">Inside now </span><span id="insideTemp">33.2°</span></strong>
+          <p id="insideNote">1.5° cooler. Estimated.</p>
         </div>
 
         <div class="frame">
@@ -59,16 +60,16 @@
       </section>
 
       <form class="yours" id="window">
-        <h2>Now your own window</h2>
-        <div class="measured">
+        <h2 class="rise">Your window</h2>
+        <div class="measured rise">
           <label class="wide"><input id="calcWidth" type="number" inputmode="decimal" min="0.5" max="8" step="0.1" value="2.4" /> m wide</label>
           <label class="high"><input id="calcHeight" type="number" inputmode="decimal" min="0.5" max="4" step="0.1" value="1.8" /> m high</label>
           <div class="pane" id="pane">
             <img src="riyadh.jpg" alt="" width="2000" height="1482" loading="lazy" />
             <div class="pane-film"><img src="riyadh.jpg" alt="" width="2000" height="1482" loading="lazy" /></div>
-            <label class="now"><span class="figure"><input id="currentTemp" type="number" inputmode="decimal" min="22" max="50" step="0.5" value="34" />°</span> on a hot day now</label>
+            <label class="now"><span class="figure"><input id="currentTemp" type="number" inputmode="decimal" min="22" max="50" step="0.5" value="34" />°</span> inside now</label>
             <div class="then">
-              <span class="figure" id="newTemp"></span>
+              <span class="figure" id="newTemp">31.7°</span>
               <label>with
                 <select id="coverageLevel" aria-label="Film">
                   <option value="0.65">standard film</option>
@@ -80,11 +81,11 @@
           </div>
         </div>
 
-        <div class="outcome">
-          <p class="answer" id="answer" aria-live="polite"></p>
-          <p class="quiet">An estimate, not a measurement. Film performance is an example value, not a test result.</p>
+        <div class="outcome rise">
+          <p class="answer" id="answer" aria-live="polite">Saves about 10 SAR a month. Estimated.</p>
           <details>
-            <summary>Change the AC hours and electricity price</summary>
+            <summary>Cost and settings</summary>
+            <p class="quiet" id="costNote">The film costs about 242 SAR and pays for itself in about 24 months, before fitting and delivery.</p>
             <div class="more">
               <label>AC each day <span><input id="calcHours" type="number" inputmode="numeric" min="1" max="24" step="1" value="10" /> hours</span></label>
               <label>Electricity <span><input id="priceKwh" type="number" inputmode="decimal" min="0.05" max="1" step="0.01" value="0.18" /> SAR per kWh</span></label>
@@ -95,18 +96,18 @@
       </form>
 
       <section class="heat" aria-labelledby="heatTitle">
-        <h2 id="heatTitle"></h2>
-        <ol id="heat">
-          <li><strong id="heatSun"></strong> of sun lands on the window</li>
-          <li><strong id="heatGlass"></strong> gets through plain glass</li>
-          <li class="cool"><strong id="heatRoom"></strong> gets past the film into the room</li>
+        <h2 class="rise" id="heatTitle">43% less heat gets in.</h2>
+        <ol class="grow" id="heat">
+          <li><strong id="heatSun" data-count>1,728 W</strong> on the window</li>
+          <li><strong id="heatGlass" data-count>1,382 W</strong> through plain glass</li>
+          <li><strong id="heatRoom" data-count>789 W</strong> with the film</li>
         </ol>
       </section>
 
-      <form class="price" id="price" aria-label="Example price">
+      <form class="price rise" id="price" aria-label="Example price">
         <div>
           <p class="order">
-            <label><input id="windows" type="number" inputmode="numeric" min="1" max="30" step="1" value="1" aria-label="Number of windows" /> <span id="windowsWord"></span></label>
+            <label><input id="windows" type="number" inputmode="numeric" min="1" max="30" step="1" value="1" aria-label="Number of windows" /> <span id="windowsWord">window,</span></label>
             <select id="service" aria-label="Service">
               <option value="deliveryInstall">delivered and fitted</option>
               <option value="delivery">delivered, I fit it</option>
@@ -118,18 +119,31 @@
               <option value="urgent">today</option>
             </select>
           </p>
-          <p class="quiet" id="priceLines"></p>
+          <p class="quiet" id="priceNote">Example price. Nothing is ordered.</p>
+          <details>
+            <summary>What it includes</summary>
+            <p class="quiet" id="priceLines">Film 242, installation 108, delivery 25 SAR. The film is 4.3 m² of smart film.</p>
+          </details>
         </div>
-        <p class="total"><strong id="total"></strong> SAR</p>
+        <p class="total"><strong id="total" data-count>375</strong> SAR</p>
       </form>
     </main>
 
     <footer>
-      <p>ZELLI is a concept. Film performance and prices are examples, and nothing here can be ordered.</p>
+      <details>
+        <summary>How the estimates work</summary>
+        <div class="how quiet">
+          <p id="exampleNote">The window at the top is a dorm room with 6 m² of glass on a 43° day. It reaches 34.8° with no film and 31.7° with the whole window covered.</p>
+          <p>The sun's heat through the glass depends on the window's size. The film blocks part of it, so the room stays cooler and the AC uses less electricity.</p>
+          <p>This is a simplified model, not a measurement. How much the film blocks is an example value, not a test result, and the prices are examples too.</p>
+        </div>
+      </details>
+      <p>ZELLI is a concept.</p>
       <p>Photo by <a href="https://unsplash.com/photos/modern-skyscraper-against-a-clear-blue-sky-ZiN8NGVd2pE">Oualid Lakhrouti</a></p>
     </footer>
 
     <script src="model.js"></script>
+    <script src="motion.js"></script>
     <script src="scene.js"></script>
     <script src="app.js"></script>
   </body>

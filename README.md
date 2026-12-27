@@ -28,6 +28,7 @@ index.html      page content
 styles.css      layout and colors
 model.js        the calculations
 scene.js        moves the film on the big window
+motion.js       sections that rise in, numbers that count
 app.js          connects the page to the calculations
 riyadh.jpg      the view, cropped from a photo by Oualid Lakhrouti (Unsplash License)
                 unsplash.com/photos/modern-skyscraper-against-a-clear-blue-sky-ZiN8NGVd2pE
